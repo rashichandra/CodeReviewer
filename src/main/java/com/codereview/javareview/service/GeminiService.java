@@ -1,5 +1,6 @@
 package com.codereview.javareview.controller.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
@@ -14,7 +15,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class GeminiService {
-    private final String API_KEY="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";
+
+    @Value("${openrouter.api.key}")
+    private String API_KEY;
+
+    public String getAPI_KEY() {
+        return API_KEY;
+    }
+
 
     public String getJavaCodeReviewResult(String code) throws Exception {
 
@@ -43,7 +51,7 @@ public class GeminiService {
         String requestBody = mapper.writeValueAsString(requestBodyMap);
         HttpRequest request= HttpRequest.newBuilder().
                 uri(URI.create("https://openrouter.ai/api/v1/chat/completions"))
-                .header("Authorization", "Bearer " + API_KEY)
+                .header("Authorization", "Bearer " + getAPI_KEY())
                 .header("Content-Type", "application/json").
                  POST(HttpRequest.BodyPublishers.ofString(requestBody)).
                 build();
